@@ -36,3 +36,21 @@
       .catch(function () { wait.textContent = "صار عندي خلل بسيط، جرّب كمان شوي."; });
   };
 })();
+(function () {
+  function addTg() {
+    if (document.getElementById("aim-tg")) return true;
+    var ig = document.querySelector('a.ms-link[href*="instagram.com"]');
+    if (!ig) return false;
+    var tg = ig.cloneNode(true);
+    tg.id = "aim-tg";
+    tg.href = "https://t.me/ai_eng_m_bot";
+    var ico = tg.querySelector(".ms-ico"); if (ico) ico.textContent = "✈";
+    var name = tg.querySelector(".ms-link-name");
+    if (name) { name.textContent = "Telegram"; var s = document.createElement("small"); s.textContent = "@ai_eng_m_bot"; name.appendChild(s); }
+    ig.parentNode.insertBefore(tg, ig.nextSibling);
+    return true;
+  }
+  var mo = new MutationObserver(function () { addTg(); });
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+  addTg();
+})();
