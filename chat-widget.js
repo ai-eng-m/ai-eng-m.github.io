@@ -42,7 +42,7 @@
     var ig = document.querySelector('a.ms-link[href*="instagram.com"]');
     if (!ig) return false;
     var tg = ig.cloneNode(true);
-    tg.id = "aim-tg";
+    tg.id = "aim-tg"; tg.style.marginTop = "12px";
     tg.href = "https://t.me/ai_eng_m_bot";
     var ico = tg.querySelector(".ms-ico"); if (ico) ico.textContent = "✈";
     var name = tg.querySelector(".ms-link-name");
