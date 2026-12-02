@@ -22,7 +22,7 @@
   document.body.appendChild(btn); document.body.appendChild(box);
   var msgs = box.querySelector("#aim-msgs"), input = box.querySelector("#aim-in");
   function add(text, cls) { var d = document.createElement("div"); d.className = "aim-m " + cls; d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
-  add("أهلاً فيك! أنا مساعد ai.eng.m 🤖 اسألني أي شي عن البرمجة والذكاء الاصطناعي.", "aim-b");
+  add("أهلاً فيك! أنا مساعد ai.eng.m 🤖 اسألني أي شي ممكن نساعدك فيه!", "aim-b");
   btn.onclick = function () { box.classList.toggle("open"); if (box.classList.contains("open")) input.focus(); };
   box.querySelector("#aim-x").onclick = function () { box.classList.remove("open"); };
   box.querySelector("#aim-form").onsubmit = function (e) {
