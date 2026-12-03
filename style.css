@@ -141,3 +141,17 @@ h2 .ar{display:block;margin-top:2px}
 .sub .ar{color:#aaa3d8}
 .band{box-shadow:inset 0 1px 0 #ffffff22,inset 0 -1px 0 #ffffff14}
 details{transition:border-color .2s}details[open]{border-color:#22d3ee66}
+
+/* per-sentence translate */
+.trb{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-inline-start:8px;width:26px;height:26px;padding:0;border-radius:50%;cursor:pointer;color:#7ee7f7;background:#22d3ee14;border:1px solid #22d3ee55;transition:background .15s,transform .15s}
+.trb svg{width:15px;height:15px}
+.trb:hover{background:#22d3ee33;transform:scale(1.08)}
+.trb[aria-pressed=true]{background:#ff8a2a;color:#1a0f00;border-color:#ff8a2a}
+h1 .trb{width:30px;height:30px}
+.arx{display:block;direction:rtl;text-align:right;unicode-bidi:isolate;margin-top:8px;color:#ffb277;font-weight:600;font-size:.85em;line-height:1.7;font-style:normal;-webkit-text-fill-color:#ffb277;background:none;letter-spacing:0;animation:arin .18s ease-out}
+h1 .arx{font-size:.5em;font-weight:600}
+h2 .arx,.sub .arx{color:#9fe9f5;-webkit-text-fill-color:#9fe9f5}
+.hero .arx,.hero h1 .arx,.sub .arx,h2 .arx{text-align:center}
+.lead .arx{text-align:center}
+@keyframes arin{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.arx[hidden]{display:none}
