@@ -54,3 +54,4 @@
   mo.observe(document.documentElement, { childList: true, subtree: true });
   addTg();
 })();
+(function(){var mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);function dl(sel,app){document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(sel);if(!a||!mob)return;e.preventDefault();var w=Date.now();location.href=app;setTimeout(function(){if(!document.hidden&&Date.now()-w<2500)location.href=a.href;},1200);});}dl('a[href*="instagram.com"]',"instagram://user?username=ai.eng.m");dl("a#aim-tg","tg://resolve?domain=ai_eng_m_bot");})();
