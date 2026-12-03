@@ -1,0 +1,28 @@
+(function(){
+  var lines=["> initializing ai.eng.m ...","> loading models ... done","> building smart systems for you","> ready. say hello on Telegram"];
+  var el=document.getElementById("typed"),li=0,ci=0,out="";
+  function tick(){
+    if(li>=lines.length){return;}
+    var l=lines[li];
+    if(ci<l.length){ci++;el.textContent=out+l.slice(0,ci);setTimeout(tick,38);}
+    else{out+=l+"\n";li++;ci=0;setTimeout(tick,380);}
+  }
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=lines.join("\n");}else{tick();}
+  var c=document.getElementById("net"),x=c.getContext("2d"),P=[],W,H;
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight;var n=Math.min(70,Math.floor(W*H/18000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4});}
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){var a=P[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+      x.fillStyle="#22d3ee99";x.beginPath();x.arc(a.x,a.y,1.8,0,6.3);x.fill();
+      for(var j=i+1;j<P.length;j++){var b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){x.strokeStyle="rgba(34,211,238,"+(.22*(1-d/130))+")";x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}}
+    requestAnimationFrame(draw);
+  }
+  size();addEventListener("resize",size);
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)draw();
+})();
+(function(){
+  var els=document.querySelectorAll(".rv");
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});els.forEach(function(e,i){e.style.transitionDelay=(i%3)*90+"ms";io.observe(e);});}else{els.forEach(function(e){e.classList.add("in");});}
+  document.querySelectorAll(".card").forEach(function(c){c.addEventListener("mousemove",function(ev){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(ev.clientX-r.left)+"px");c.style.setProperty("--my",(ev.clientY-r.top)+"px");});});
+})();
+setTimeout(function(){document.querySelectorAll(".rv").forEach(function(e){e.classList.add("in");});},5000);
