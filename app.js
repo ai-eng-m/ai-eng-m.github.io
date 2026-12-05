@@ -26,3 +26,18 @@
   document.querySelectorAll(".card").forEach(function(c){c.addEventListener("mousemove",function(ev){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(ev.clientX-r.left)+"px");c.style.setProperty("--my",(ev.clientY-r.top)+"px");});});
 })();
 setTimeout(function(){document.querySelectorAll(".rv").forEach(function(e){e.classList.add("in");});},5000);
+
+(function(){
+  var b=document.body,intro=document.getElementById("intro"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var seen=false;try{seen=sessionStorage.getItem("intro")==="1";sessionStorage.setItem("intro","1");}catch(e){}
+  function go(){b.classList.add("go");if(intro){intro.style.display="none";}}
+  if(!intro||seen||reduce){go();}
+  else{
+    var t="بنحوّل فكرتك لنظام ذكي",el=intro.querySelector(".tl"),i=0;
+    (function ty(){if(i<=t.length){el.firstChild.textContent=t.slice(0,i++);setTimeout(ty,60);}})();
+    setTimeout(go,3300);
+    intro.addEventListener("click",go);
+  }
+  var bar=document.createElement("div");bar.className="progress";b.appendChild(bar);
+  addEventListener("scroll",function(){var h=document.documentElement;bar.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+"%";},{passive:true});
+})();
