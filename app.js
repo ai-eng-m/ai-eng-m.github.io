@@ -41,3 +41,13 @@ setTimeout(function(){document.querySelectorAll(".rv").forEach(function(e){e.cla
   var bar=document.createElement("div");bar.className="progress";b.appendChild(bar);
   addEventListener("scroll",function(){var h=document.documentElement;bar.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+"%";},{passive:true});
 })();
+
+if ("serviceWorker" in navigator) {
+  var aimReloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (aimReloaded) return; aimReloaded = true; location.reload();
+  });
+  addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  });
+}
