@@ -41,6 +41,7 @@ async function route(){
   if(p[0]==='index')return index(p[1]||'surah');
   if(p[0]==='read')return read(+p[1],+p[2]||0);
   if(p[0]==='search')return search();
+  if(p[0]==='ask')return ask();
   if(p[0]==='bookmarks')return bmView();
   if(p[0]==='prayer')return p[1]==='month'?pmonth(+p[2]||0):prayer();
   if(p[0]==='settings')return settings();
@@ -127,6 +128,27 @@ function bmView(){
   const b=bookmarks();
   if(!b.length){view.innerHTML='<div class="empty">ما في علامات بعد.<br>اضغط على أي آية أثناء القراءة لإضافة علامة.</div>';return}
   view.innerHTML=b.map(x=>`<a class="card res" style="display:block;text-decoration:none;color:inherit" href="#/read/${x[0]}/${x[1]}"><small>${Q[x[0]-1].a} - آية ${ar(x[1])}</small>${esc(Q[x[0]-1].v[x[1]-1][0])}</a>`).join('');
+}
+
+function ask(){
+  setTab('ask');setTitle('اسأل عن القرآن',false);
+  view.innerHTML=`<div class="card"><h2>اسأل عن القرآن ✦</h2><p style="margin:0 0 10px;color:var(--mut,#777)">اسأل بالعربي، وبيجاوبك من الآيات مع اسم السورة ورقم الآية.</p><form id="askf"><input type="search" id="askq" placeholder="مثال: ماذا قال القرآن عن الصبر؟" autocomplete="off" required><button class="btn" type="submit" style="width:100%">اسأل</button></form><div id="aska"></div></div>`;
+  $('#askf').onsubmit=async e=>{
+    e.preventDefault();
+    const q=$('#askq').value.trim();if(!q)return;
+    $('#aska').innerHTML='<div class="empty">بفكّر... ✦</div>';
+    try{
+      const r=await fetch('https://aiengm-bot.mohammed2357373.workers.dev/quran',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
+      const j=await r.json();
+      let h=`<div class="askans">${esc(j.reply||'ما في رد هلأ').replace(/\n/g,'<br>')}</div>`;
+      if(j.verses&&j.verses.length){
+        h+='<div class="askvs">'+j.verses.map(v=>{const sn=Q.find(s=>s.a===v.s);return `<a href="#/read/${sn?sn.n:1}/${v.a}">﴿ ${esc(v.s)} · آية ${ar(v.a)} ﴾</a>`}).join('')+'</div>';
+      }
+      $('#aska').innerHTML=h;
+    }catch(err){
+      $('#aska').innerHTML='<div class="empty">الميزة بتحتاج إنترنت 🤍 جرّب لما يكون في شبكة.</div>';
+    }
+  };
 }
 
 function search(){
