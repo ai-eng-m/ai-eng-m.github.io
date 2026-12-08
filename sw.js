@@ -1,4 +1,4 @@
-var V = "aiengm-v7";
+var V = "aiengm-v8";
 var STATIC = ["./", "./index.html", "./style.css", "./app.js", "./chat-widget.js", "./demo-chat.js", "./manifest.webmanifest"];
 self.addEventListener("install", function (e) {
   self.skipWaiting();
