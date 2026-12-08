@@ -1,5 +1,5 @@
 (function(){
-  var lines=["> initializing ai.eng.m ...","> loading models ... done","> building smart systems for you","> ready. say hello on Telegram"];
+  var lines=["> whoami -> mohammed, ai engineer","> shipped: shaghaf store, quran apps, telegram bots","> status: open to remote work","> ready. say hello on Telegram"];
   var el=document.getElementById("typed"),li=0,ci=0,out="";
   function tick(){
     if(li>=lines.length){return;}
