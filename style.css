@@ -210,3 +210,15 @@ body.go .hero .pill{animation-delay:.15s}body.go .hero h1{animation-delay:.3s}bo
 .pk{display:flex;flex-direction:column;gap:10px}
 .pk p{flex:1}
 .pk .btn{align-self:center;margin-top:4px}
+
+/* Portfolio upgrade */
+.who{margin:-4px 0 0;color:#cfc9f0;font-size:15px}
+.pill.avail{display:inline-flex;align-items:center;gap:8px;background:#22c55e1f;color:#4ade80;border:1px solid #22c55e55}
+.pill.avail .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:blink 1.8s steps(1) infinite}
+.wk{display:flex;flex-direction:column;align-items:flex-start;text-align:start}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:12px;color:#7ee7f7;background:#22d3ee14;border:1px solid #22d3ee33;padding:3px 10px;border-radius:999px}
+.go{margin-top:12px;color:#ff8a2a;font-weight:800;font-size:14px}
+.go:hover{text-decoration:underline}
+.skills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.skills span{color:#e9e4ff;background:#ffffff10;border:1px solid #ffffff2a;padding:7px 16px;border-radius:999px;font-size:14px}
