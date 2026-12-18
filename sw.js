@@ -1,5 +1,5 @@
-var V = "aiengm-v11";
-var STATIC = ["./", "./index.html", "./style.css?v=11", "./app.js?v=11", "./chat-widget.js?v=3", "./demo-chat.js?v=2", "./portrait-v3.jpg", "./project-shaghaf.webp", "./project-quran.webp", "./project-bot.webp", "./manifest.webmanifest"];
+var V = "aiengm-v12";
+var STATIC = ["./", "./index.html", "./style.css?v=12", "./app.js?v=12", "./chat-widget.js?v=3", "./demo-chat.js?v=2", "./portrait-v3.jpg", "./project-shaghaf-motion.webp", "./project-quran.webp", "./project-quran-next.webp", "./project-bot.webp", "./manifest.webmanifest"];
 self.addEventListener("install", function (e) {
   self.skipWaiting();
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(STATIC); }).catch(function () {}));

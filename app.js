@@ -45,3 +45,15 @@ if ('serviceWorker' in navigator) {
   if (reduce.addEventListener) reduce.addEventListener('change', paint);
   paint();
 })();
+
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('project-in');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.26 });
+  document.querySelectorAll('.project-preview').forEach(function (card) { observer.observe(card); });
+})();

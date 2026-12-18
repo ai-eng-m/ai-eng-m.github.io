@@ -124,3 +124,14 @@ body{background:radial-gradient(ellipse 740px 570px at 86% 310px,#301f4b,transpa
 @media(max-width:350px){.shop-stage{min-height:303px}.quran-stage{min-height:360px}.bot-stage{min-height:177px}}
 .bot-stage{padding-block:19px}.project-console{width:min(79%,424px)}
 @media(max-width:620px){.bot-stage{padding-block:13px}.project-console{width:83%}}
+/* Real screenshots slide within a stationary device, then settle back at the start. */
+.shop-phone .phone-screen{aspect-ratio:520/690}.shop-phone .phone-screen img{width:100%;height:auto}
+.console-screen{overflow:hidden;border-radius:4px;aspect-ratio:586/286}.console-screen img{width:100%;height:auto;border-radius:0}
+@media(prefers-reduced-motion:no-preference){
+ .project-in .shop-phone .phone-screen img{animation:store-showcase 4.35s cubic-bezier(.41,.05,.4,1) both}
+ .project-in .console-screen img{animation:chat-showcase 4.35s cubic-bezier(.41,.05,.4,1) both}
+ @keyframes store-showcase{0%,10%,100%{transform:translateY(0)}43%,65%{transform:translateY(-34%)}}
+ @keyframes chat-showcase{0%,10%,100%{transform:translateY(0)}43%,65%{transform:translateY(-10.8%)}}
+}
+.quran-phone .phone-screen{aspect-ratio:420/720}.quran-pages img{display:block;width:100%;height:auto}
+@media(prefers-reduced-motion:no-preference){.project-in .quran-pages{animation:reading-pages 5s cubic-bezier(.41,.05,.4,1) both}@keyframes reading-pages{0%,14%,100%{transform:translateY(0)}42%,69%{transform:translateY(-50%)}}}
