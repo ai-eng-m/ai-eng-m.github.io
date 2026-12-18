@@ -4,7 +4,7 @@
   if (!box || !form || !input) return;
   var history = [];
   function add(t, c) { var d = document.createElement("div"); d.className = "dm " + c; d.textContent = t; box.appendChild(d); box.scrollTop = box.scrollHeight; return d; }
-  add("أهلاً فيك! أنا مساعد ai.eng.m 🤖 اسألني أي سؤال عن الخدمات ✨", "b");
+  add("أهلاً فيك! أنا مساعد ai.eng.m. اسألني أي سؤال عن الخدمات.", "b");
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var t = input.value.trim(); if (!t) return;

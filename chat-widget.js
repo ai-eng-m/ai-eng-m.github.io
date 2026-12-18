@@ -16,13 +16,13 @@
 #aim-in{flex:1;border-radius:999px;border:1px solid #ffffff33;background:#12154a;color:#fff;padding:10px 14px;font-size:14px;outline:none}\
 #aim-send{border:0;border-radius:999px;padding:0 16px;font-weight:800;background:#ff8a2a;color:#1a0f00;cursor:pointer}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-  var btn = document.createElement("button"); btn.id = "aim-btn"; btn.setAttribute("aria-label", "Chat"); btn.textContent = "🤖";
+  var btn = document.createElement("button"); btn.id = "aim-btn"; btn.setAttribute("aria-label", "Chat"); btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L4 21l1.8-4.6a8.5 8.5 0 1 1 15.2-4.9Z"/><path d="M9 11.5h7M9 15h4"/></svg>';
   var box = document.createElement("div"); box.id = "aim-box"; box.dir = "rtl";
   box.innerHTML = '<div id="aim-head"><div>ai.eng.m <span>مساعد</span></div><button id="aim-x" aria-label="close">✕</button></div><div id="aim-msgs"></div><form id="aim-form"><input id="aim-in" placeholder="اسألني عن البرمجة والذكاء الاصطناعي..." autocomplete="off"><button id="aim-send" type="submit">إرسال</button></form>';
   document.body.appendChild(btn); document.body.appendChild(box);
   var msgs = box.querySelector("#aim-msgs"), input = box.querySelector("#aim-in");
   function add(text, cls) { var d = document.createElement("div"); d.className = "aim-m " + cls; d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
-  add("أهلاً فيك! أنا مساعد ai.eng.m 🤖\n\n▫️ شو ما كان اللي ببالك، اكتبه وأنا جاهز أساعدك ✨", "aim-b");
+  add("أهلاً فيك! أنا مساعد ai.eng.m.\n\n▫️ شو ما كان اللي ببالك، اكتبه وأنا جاهز أساعدك.", "aim-b");
   btn.onclick = function () { box.classList.toggle("open"); if (box.classList.contains("open")) input.focus(); };
   box.querySelector("#aim-x").onclick = function () { box.classList.remove("open"); };
   box.querySelector("#aim-form").onsubmit = function (e) {
