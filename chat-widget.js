@@ -1,6 +1,6 @@
 (function () {
   var API = "https://aiengm-bot.mohammed2357373.workers.dev/chat";
-  var history = [];
+  var history = [], busy = false;
   var css = "\
 #aim-btn{position:fixed;bottom:20px;inset-inline-end:20px;z-index:99999;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;font-size:28px;color:#1a0f00;background:#ff8a2a;box-shadow:0 8px 28px #ff8a2a80}\
 #aim-box{position:fixed;bottom:92px;inset-inline-end:20px;z-index:99999;width:min(360px,calc(100vw - 32px));height:min(500px,calc(100vh - 120px));display:none;flex-direction:column;border-radius:18px;overflow:hidden;background:#0a1030;color:#f4f1ff;border:1px solid #22d3ee66;box-shadow:0 16px 48px #000a;font-family:system-ui,Segoe UI,Tahoma,sans-serif}\
@@ -13,27 +13,32 @@
 .aim-u{align-self:flex-end;background:#22d3ee;color:#031318}\
 .aim-b{align-self:flex-start;background:#1a1658}\
 #aim-form{display:flex;gap:8px;padding:10px;border-top:1px solid #ffffff22}\
-#aim-in{flex:1;border-radius:999px;border:1px solid #ffffff33;background:#12154a;color:#fff;padding:10px 14px;font-size:14px;outline:none}\
+#aim-in{flex:1;min-width:0;border-radius:999px;border:1px solid #ffffff33;background:#12154a;color:#fff;padding:10px 14px;font-size:14px;outline:none}\
 #aim-send{border:0;border-radius:999px;padding:0 16px;font-weight:800;background:#ff8a2a;color:#1a0f00;cursor:pointer}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-  var btn = document.createElement("button"); btn.id = "aim-btn"; btn.setAttribute("aria-label", "Chat"); btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L4 21l1.8-4.6a8.5 8.5 0 1 1 15.2-4.9Z"/><path d="M9 11.5h7M9 15h4"/></svg>';
-  var box = document.createElement("div"); box.id = "aim-box"; box.dir = "rtl";
-  box.innerHTML = '<div id="aim-head"><div>ai.eng.m <span>مساعد</span></div><button id="aim-x" aria-label="close">✕</button></div><div id="aim-msgs"></div><form id="aim-form"><input id="aim-in" placeholder="اسألني عن البرمجة والذكاء الاصطناعي..." autocomplete="off"><button id="aim-send" type="submit">إرسال</button></form>';
+  var btn = document.createElement("button"); btn.id = "aim-btn"; btn.setAttribute("aria-label", "فتح المساعد"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "aim-box"); btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L4 21l1.8-4.6a8.5 8.5 0 1 1 15.2-4.9Z"/><path d="M9 11.5h7M9 15h4"/></svg>';
+  var box = document.createElement("div"); box.id = "aim-box"; box.dir = "rtl"; box.lang = "ar";
+  box.innerHTML = '<div id="aim-head"><div>ai.eng.m <span>مساعد</span></div><button id="aim-x" aria-label="إغلاق المساعد">✕</button></div><div id="aim-msgs" role="log" aria-live="polite"></div><form id="aim-form"><input id="aim-in" aria-label="اكتب سؤالك" placeholder="اسألني عن البرمجة والذكاء الاصطناعي..." autocomplete="off"><button id="aim-send" type="submit">إرسال</button></form>';
   document.body.appendChild(btn); document.body.appendChild(box);
-  var msgs = box.querySelector("#aim-msgs"), input = box.querySelector("#aim-in");
+  var msgs = box.querySelector("#aim-msgs"), input = box.querySelector("#aim-in"), send = box.querySelector("#aim-send");
   function add(text, cls) { var d = document.createElement("div"); d.className = "aim-m " + cls; d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
   add("أهلاً فيك! أنا مساعد ai.eng.m.\n\n▫️ شو ما كان اللي ببالك، اكتبه وأنا جاهز أساعدك.", "aim-b");
-  btn.onclick = function () { box.classList.toggle("open"); if (box.classList.contains("open")) input.focus(); };
-  box.querySelector("#aim-x").onclick = function () { box.classList.remove("open"); };
+  function setOpen(open) { box.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); if (open) input.focus(); else btn.focus(); }
+  btn.onclick = function () { setOpen(!box.classList.contains("open")); };
+  box.querySelector("#aim-x").onclick = function () { setOpen(false); };
+  box.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
   box.querySelector("#aim-form").onsubmit = function (e) {
     e.preventDefault();
-    var t = input.value.trim(); if (!t) return;
+    var t = input.value.trim(); if (!t || busy) return;
+    busy = true; send.disabled = true;
+    var controller = new AbortController(), timeout = setTimeout(function () { controller.abort(); }, 25000);
     input.value = ""; add(t, "aim-u");
     var wait = add("...", "aim-b");
-    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: t, history: history }) })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { wait.textContent = j.reply; history.push({ role: "user", content: t }, { role: "assistant", content: j.reply }); history = history.slice(-8); msgs.scrollTop = msgs.scrollHeight; })
-      .catch(function () { wait.textContent = "صار عندي خلل بسيط، جرّب كمان شوي."; });
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal, body: JSON.stringify({ message: t, history: history }) })
+      .then(function (r) { if (!r.ok) throw new Error("Chat request failed"); return r.json(); })
+      .then(function (j) { if (!j || typeof j.reply !== "string" || !j.reply.trim()) throw new Error("Empty reply"); wait.textContent = j.reply; history.push({ role: "user", content: t }, { role: "assistant", content: j.reply }); history = history.slice(-8); msgs.scrollTop = msgs.scrollHeight; })
+      .catch(function () { wait.textContent = "ما وصل رد هالمرة. جرّب تبعت سؤالك كمان مرة."; msgs.scrollTop = msgs.scrollHeight; })
+      .finally(function () { clearTimeout(timeout); busy = false; send.disabled = false; });
   };
 })();
 (function () {

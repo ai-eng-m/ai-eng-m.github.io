@@ -135,3 +135,6 @@ body{background:radial-gradient(ellipse 740px 570px at 86% 310px,#301f4b,transpa
 }
 .quran-phone .phone-screen{aspect-ratio:420/720}.quran-pages img{display:block;width:100%;height:auto}
 @media(prefers-reduced-motion:no-preference){.project-in .quran-pages{animation:reading-pages 5s cubic-bezier(.41,.05,.4,1) both}@keyframes reading-pages{0%,14%,100%{transform:translateY(0)}42%,69%{transform:translateY(-50%)}}}
+
+/* Show the complete supplied square portrait rather than cropping its edges. */
+.portrait-image{aspect-ratio:1;max-height:none}.portrait-image img{object-fit:contain;object-position:center}
