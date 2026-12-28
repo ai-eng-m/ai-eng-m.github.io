@@ -1,4 +1,4 @@
-var V = "aiengm-v14";
+var V = "aiengm-v15";
 var STATIC = ["./", "./index.html", "./style.css?v=14", "./app.js?v=14", "./chat-widget.js?v=4", "./demo-chat.js?v=3", "./portrait-v3.jpg", "./portrait-original.jpg", "./project-shaghaf-motion.webp", "./project-quran.webp", "./project-quran-next.webp", "./project-bot.webp", "./instrument-serif.woff2", "./instrument-serif-italic.woff2", "./amiri-arabic.woff2", "./manifest.webmanifest"];
 self.addEventListener("install", function (e) {
   self.skipWaiting();
