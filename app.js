@@ -57,3 +57,12 @@ if ('serviceWorker' in navigator) {
   }, { threshold: 0.26 });
   document.querySelectorAll('.project-preview').forEach(function (card) { observer.observe(card); });
 })();
+
+/* invisible visitor analytics: cookieless, no badge, nothing shown on the page */
+(function () {
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://cloud.umami.is/script.js';
+  s.setAttribute('data-website-id', 'e01036ff-1108-42d0-b265-e3fba193a1f3');
+  document.head.appendChild(s);
+})();
