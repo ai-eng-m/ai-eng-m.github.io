@@ -66,3 +66,19 @@ if ('serviceWorker' in navigator) {
   s.setAttribute('data-website-id', 'e01036ff-1108-42d0-b265-e3fba193a1f3');
   document.head.appendChild(s);
 })();
+
+/* translation: the page always opens in English, and a revealed state is never remembered */
+(function () {
+  try {
+    var setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) {
+      if (k === 'aim-lang') return;
+      return setItem.call(this, k, v);
+    };
+    localStorage.removeItem('aim-lang');
+  } catch (e) {}
+  var blocks = document.querySelectorAll('.arx');
+  for (var i = 0; i < blocks.length; i++) blocks[i].hidden = true;
+  var buttons = document.querySelectorAll('.trb');
+  for (var j = 0; j < buttons.length; j++) buttons[j].setAttribute('aria-pressed', 'false');
+})();
