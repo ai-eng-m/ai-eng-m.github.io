@@ -795,3 +795,211 @@ main,.nav,.foot,.expertise{position:relative;z-index:1}
 
 /* v20 · four services read better as a 2 x 2 */
 @media (min-width:761px){#services .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* ============================================================
+   v21 · still page, louder design
+   no animation anywhere: the strength comes from type, colour
+   and composition instead of movement.
+   ============================================================ */
+*,*::before,*::after{animation:none!important;transition:none!important}
+
+:root{
+  --bg:#0a0b16;
+  --surface:#13152a;
+  --line:#2b2e4a;
+  --warm:#ffb073;
+  --amber:#ff8a3d;
+  --violet:#8b7cf6;
+}
+
+body{
+  background:
+    radial-gradient(1200px 780px at 78% -6%, rgba(255,138,61,.16), transparent 62%),
+    radial-gradient(900px 700px at 4% 22%, rgba(139,124,246,.13), transparent 66%),
+    radial-gradient(1000px 900px at 88% 74%, rgba(255,166,109,.07), transparent 70%),
+    #0a0b16;
+}
+
+/* --- the top bar sits solid over the page --- */
+.nav{background:rgba(10,11,22,.92);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav a:hover{color:var(--warm)}
+
+/* --- hero: bigger voice, a lit stage --- */
+.hero{position:relative;padding-block:clamp(64px,8vw,118px) clamp(56px,6.5vw,96px)}
+.hero::before{
+  content:"";position:absolute;inset:-8% -6% -6% -6%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(760px 520px at 72% 38%, rgba(255,138,61,.18), transparent 64%),
+    radial-gradient(620px 520px at 12% 76%, rgba(139,124,246,.16), transparent 66%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 50% 40%,#000 40%,transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 50% 40%,#000 40%,transparent 78%);
+}
+h1{font-size:clamp(50px,6.6vw,104px);letter-spacing:-.045em;line-height:.98;max-width:15ch}
+h1 em{
+  font-style:italic;
+  background:linear-gradient(96deg,var(--warm) 8%,#ffd0a6 52%,var(--violet) 104%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .lead{font-size:clamp(16px,1.25vw,19px);color:#ded9ea;max-width:46ch}
+.hero-word{font-size:clamp(56px,7.4vw,120px);color:rgba(255,255,255,.05)}
+
+/* the primary button reads as the one thing to press */
+.btn{box-shadow:0 14px 34px rgba(255,138,61,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.tg-link{background:linear-gradient(180deg,#ffc38f,#ff9d55);color:#23140e}
+
+/* --- sections: tighter rhythm, a lit rule, a warm number --- */
+.sec{padding-block:clamp(64px,7vw,104px);position:relative}
+.sec::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,rgba(255,166,109,.55),rgba(139,124,246,.35) 42%,rgba(255,255,255,.04) 100%);
+}
+.eyebrow{color:var(--warm);letter-spacing:.22em}
+h2{font-size:clamp(38px,4.6vw,64px);letter-spacing:-.03em}
+.sub{color:#cfcada;font-size:clamp(15px,1.1vw,17px)}
+
+/* --- cards: deeper, lit from the top edge --- */
+.card,#services .card,.contact .links a,.project{
+  background:linear-gradient(180deg,#181b31 0%,#111322 100%);
+  border:1px solid #2b2e4a;
+  border-radius:16px;
+  box-shadow:0 22px 48px rgba(4,6,16,.5), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.card:hover,#services .card:hover,.contact .links a:hover,.project:hover{
+  border-color:rgba(255,166,109,.55);
+  box-shadow:0 26px 60px rgba(255,138,61,.14), inset 0 1px 0 rgba(255,255,255,.07);
+}
+#services .card .ico,.contact .links .ico{
+  width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,166,109,.2),rgba(139,124,246,.14));
+  border:1px solid rgba(255,166,109,.32);color:var(--warm);
+}
+#services .card h3{font-size:clamp(19px,1.5vw,22px);color:#fff}
+.card p{color:#c9c4d8}
+
+/* --- work: no tilt, bigger titles, the preview gets a stage --- */
+.project,.project-preview,.project-stage,.quran-stage{transform:none!important}
+.project h3,.project-card h3,.project-preview h3{font-size:clamp(24px,2.4vw,34px);letter-spacing:-.02em;color:#fff}
+.project-stage,.quran-stage{
+  background:
+    radial-gradient(420px 300px at 50% 26%,rgba(255,138,61,.16),transparent 68%),
+    linear-gradient(180deg,#171a30,#0f1120);
+  border-bottom:1px solid #2b2e4a;
+}
+
+/* --- contact: the Telegram card is the call to action --- */
+.contact .links a:first-child{
+  background:linear-gradient(150deg,#ffb37d 0%,#ff8a3d 58%,#f2762c 100%);
+  border-color:transparent;color:#241207;
+}
+.contact .links a:first-child h3,.contact .links a:first-child strong{color:#241207}
+.contact .links a:first-child p{color:#3d1f0c}
+.contact .links a:first-child .ico{background:rgba(36,18,7,.14);border-color:rgba(36,18,7,.22);color:#241207}
+.contact h2{font-size:clamp(40px,5vw,72px)}
+
+/* --- the strip of skills becomes a still divider --- */
+.skills,.strip,.marquee{overflow:hidden}
+
+@media (max-width:620px){
+  h1{font-size:clamp(40px,11vw,56px)}
+  .hero::after{background-size:44px 44px}
+  .hero::before{inset:-4% -4% -4% -4%}
+}
+
+
+/* v21b · type scale and the one bold colour break */
+.hero h1{font-size:clamp(46px,5.6vw,82px)!important}
+.hero h1 .hero-line{font-size:inherit!important}
+.hero h1 .hero-line.last{font-size:.9em!important;letter-spacing:-.03em!important}
+.hero h1 em{font-style:italic!important;color:var(--warm)!important}
+.hero-word{color:#efeae4!important;font-size:clamp(64px,11.6vw,168px)!important;letter-spacing:-.03em!important}
+.hero-word::after{
+  content:"";position:absolute;left:2px;right:14%;bottom:6px;height:2px;
+  background:linear-gradient(90deg,var(--amber),rgba(139,124,246,0));
+}
+
+/* the skills strip becomes a solid amber band: the one loud block on the page */
+.expertise{
+  background:linear-gradient(96deg,#ff9d55 0%,#ffb982 46%,#ffc9a0 100%);
+  border-block:1px solid rgba(36,18,7,.18);
+  box-shadow:0 18px 50px rgba(255,138,61,.18);
+}
+.expertise .ticker-label{color:#2a1508;border-right:1px solid rgba(42,21,8,.22)}
+.expertise .ticker-label i{background:#2a1508}
+.expertise .ticker-unit span{color:#2a1508;font-weight:700}
+.expertise .ticker-unit span::after{color:rgba(42,21,8,.5)}
+
+
+/* the still strip: one clean row, centred, no cut words */
+.expertise .ticker-window{overflow:visible}
+.expertise .ticker-belt{justify-content:center;width:100%}
+.expertise .ticker-unit{justify-content:center;flex-wrap:wrap;row-gap:6px;width:100%}
+
+
+/* the band is one amber block: no dark pills inside it */
+.expertise .ticker{background:transparent!important;border-block:0!important}
+.expertise .ticker-label{
+  background:transparent!important;border:0!important;border-radius:0!important;
+  color:#2a1508!important;box-shadow:none!important;
+  border-right:1px solid rgba(42,21,8,.28)!important;
+}
+.expertise .ticker-label i{background:#2a1508!important}
+
+
+/* one line of skills at desktop */
+.expertise .ticker-unit{gap:8px 18px!important}
+.expertise .ticker-unit span{font-size:clamp(11px,.95vw,13px)!important;letter-spacing:.06em}
+
+
+/* nothing waits for a scroll to appear: the page is simply there */
+.mv,.rv,.project-in,.card.rv,.sec .rv{
+  opacity:1!important;transform:none!important;translate:none!important;
+  rotate:none!important;scale:none!important;filter:none!important;
+}
+
+
+/* the band stays one line at every width */
+@media (min-width:621px) and (max-width:1180px){
+  .expertise .ticker-label{font-size:9px!important;padding-inline:0 10px!important;letter-spacing:.1em!important}
+  .expertise .ticker-unit{flex-wrap:nowrap!important;gap:6px 10px!important}
+  .expertise .ticker-unit span{font-size:11px!important;letter-spacing:.02em!important}
+}
+@media (max-width:620px){
+  .expertise .ticker-label{display:none!important}
+  .expertise .ticker-unit{flex-wrap:nowrap!important;gap:6px 9px!important;justify-content:center!important}
+  .expertise .ticker-unit span{font-size:9.5px!important;letter-spacing:.02em!important;white-space:nowrap}
+  .expertise .ticker-unit span:nth-child(n+4){display:none!important}
+}
+
+
+/* the band scales with the screen so it never wraps and never clips */
+.expertise .ticker-unit{flex-wrap:nowrap!important}
+.expertise .ticker-unit span{font-size:clamp(8px,1.02vw,13px)!important;white-space:nowrap}
+@media (min-width:621px) and (max-width:940px){
+  .expertise .ticker-label{display:none!important}
+  .expertise .ticker-unit{gap:5px 9px!important}
+}
+
+
+/* phones: all six areas, two tidy rows of three */
+@media (max-width:620px){
+  .expertise .ticker-unit{
+    display:grid!important;grid-template-columns:repeat(3,auto)!important;
+    justify-content:center!important;align-items:center!important;gap:8px 16px!important;
+  }
+  .expertise .ticker-unit span{display:inline-flex!important;font-size:9.5px!important}
+  .expertise .ticker-unit span:nth-child(n+4){display:inline-flex!important}
+  .expertise .ticker-unit span::after{content:none!important}
+}
+
+
+@media (max-width:620px){
+  .expertise .ticker-unit span::before{content:none!important}
+  .expertise .ticker-unit span::after{content:none!important}
+}
