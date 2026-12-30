@@ -651,3 +651,115 @@ main::after{top:71%}
 .wk-bot .project-console{width:min(64%,620px)}
 .works-grid .quran-phone{width:min(70%,252px)}
 .works-grid .quran-phone{transform:rotate(-4deg) translateY(10px)}
+
+/* ==========================================================================
+   v17 · motion layer — the reel's movement, on this design
+   Everything here is transform/opacity only, and dies under reduced motion.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference){
+  /* entrance: sections and their parts rise into place */
+  .mv{
+    opacity:0;transform:translateY(18px) scale(.992);
+    transition:opacity .72s cubic-bezier(.2,.65,.3,1) var(--d,0ms),
+               transform .72s cubic-bezier(.2,.65,.3,1) var(--d,0ms);
+    will-change:opacity,transform;
+  }
+  .mv.in{opacity:1;transform:none}
+
+  /* hero drifts apart as you scroll: copy up, portrait down, canvas pulls back */
+  .hero-copy{transform:translateY(var(--py,0px))}
+  .hero-side{transform:translateY(var(--py,0px))}
+  .hero-side .portrait{transform:scale(var(--zoom,1))}
+
+  /* pointer tilt: the mockups and the portrait turn in space */
+  .tilt{
+    transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+    transition:transform .45s cubic-bezier(.2,.65,.3,1);
+    will-change:transform;
+  }
+
+  /* continuous float, composed with the existing rotations via `translate` */
+  .project-phone,.project-console{animation:bob 7.5s ease-in-out infinite}
+  .quran-phone{animation-duration:9s;animation-delay:-1.5s}
+  .project-console{animation-duration:8.5s;animation-delay:-3s}
+  @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+
+  /* the design-tool cursor labels drift like they do in the reel */
+  .cursor-tag{animation:drift 6.5s ease-in-out infinite}
+  .cursor-2{animation-duration:8.5s;animation-delay:-2.2s}
+  @keyframes drift{0%,100%{translate:0 0}50%{translate:7px -9px}}
+
+  /* section frames settle in a touch slower than their contents */
+  .sec{transform-origin:50% 0}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .mv{opacity:1;transform:none}
+}
+
+/* v17.1 · stronger turning on entry: cards and mockups swing in like the reel */
+@media (prefers-reduced-motion: no-preference){
+  /* entry uses the independent translate/rotate/scale props, so `transform`
+     stays free for the hover lift and the hero parallax */
+  .mv{transition:opacity .72s cubic-bezier(.2,.65,.3,1) var(--d,0ms),
+                 transform .72s cubic-bezier(.2,.65,.3,1) var(--d,0ms),
+                 translate .72s cubic-bezier(.2,.65,.3,1) var(--d,0ms),
+                 rotate .72s cubic-bezier(.2,.65,.3,1) var(--d,0ms),
+                 scale .72s cubic-bezier(.2,.65,.3,1) var(--d,0ms)}
+
+  .works-grid > .card.mv{transform:none;opacity:0;translate:0 18px;rotate:y -9deg;scale:.985}
+  .works-grid > .card.mv:nth-child(even){rotate:y 9deg}
+  .works-grid > .card.mv.in{opacity:1;translate:0 0;rotate:y 0deg;scale:1}
+
+  .grid > .card.mv{transform:none;opacity:0;translate:0 16px;rotate:x 4deg}
+  .grid > .card.mv.in{opacity:1;translate:0 0;rotate:x 0deg}
+
+  /* hover lift on the cards, without touching transform */
+  .works-grid > .card:hover,.grid > .card:hover{transform:none;translate:0 -3px}
+
+  /* hero settles out of a slight zoom, like a camera pulling back */
+  .hero-copy{animation:heroPull 1.05s cubic-bezier(.2,.7,.25,1) both}
+  @keyframes heroPull{from{opacity:0;translate:0 10px;scale:1.035}to{opacity:1;translate:0 0;scale:1}}
+  .hero-side{animation:heroSide 1.15s cubic-bezier(.2,.7,.25,1) both}
+  @keyframes heroSide{from{opacity:0;translate:0 16px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+}
+
+/* v17.2 · living background: drifting canvas grid, two slow glows, one light sweep */
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;transform:translate3d(0,var(--bgY,0px),0)}
+.bgfx i{position:absolute;display:block}
+.bg-grid{
+  inset:-14%;
+  background-image:radial-gradient(circle,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:28px 28px;
+  opacity:.45;
+}
+.bg-glow{width:min(72vw,920px);aspect-ratio:1;border-radius:50%;filter:blur(90px)}
+.bg-glow.a{top:-20%;left:-12%;background:radial-gradient(circle,rgba(233,165,101,.22),transparent 64%)}
+.bg-glow.b{right:-14%;top:34%;background:radial-gradient(circle,rgba(75,123,255,.19),transparent 66%)}
+.bg-sweep{
+  inset:-20% -45%;
+  background:linear-gradient(102deg,transparent 38%,rgba(255,255,255,.038) 50%,transparent 62%);
+  opacity:.5;
+}
+
+/* content rides above the background */
+main,.nav,.foot,.expertise{position:relative;z-index:1}
+
+@media (prefers-reduced-motion: no-preference){
+  .bg-grid{animation:gridDrift 44s linear infinite}
+  .bg-glow.a{animation:glowA 24s ease-in-out infinite alternate}
+  .bg-glow.b{animation:glowB 32s ease-in-out infinite alternate}
+  .bg-sweep{animation:sweep 16s ease-in-out infinite}
+}
+@keyframes gridDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-28px,-28px,0)}}
+@keyframes glowA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(7vw,9vh,0) scale(1.16)}}
+@keyframes glowB{from{transform:translate3d(0,0,0) scale(1.06)}to{transform:translate3d(-8vw,-11vh,0) scale(.9)}}
+@keyframes sweep{0%{transform:translate3d(-42%,0,0)}60%,100%{transform:translate3d(42%,0,0)}}
+
+/* keep the background cheap on phones */
+@media (max-width:620px){
+  .bg-glow{width:min(96vw,520px);filter:blur(58px)}
+  .bg-grid{opacity:.38}
+  .bg-sweep{opacity:.35}
+}
