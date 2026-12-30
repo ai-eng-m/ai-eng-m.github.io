@@ -792,3 +792,6 @@ main,.nav,.foot,.expertise{position:relative;z-index:1}
   }
   .plane.dragging *{cursor:grabbing}
 }
+
+/* v20 · four services read better as a 2 x 2 */
+@media (min-width:761px){#services .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
