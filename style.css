@@ -763,3 +763,31 @@ main,.nav,.foot,.expertise{position:relative;z-index:1}
   .bg-grid{opacity:.38}
   .bg-sweep{opacity:.35}
 }
+
+/* v19 · the whole site is one plane: it turns as you scroll and as you drag */
+@media (prefers-reduced-motion: no-preference){
+  .hero{
+    transform:perspective(1500px) translate3d(0,0,var(--tz3d,0px)) rotateX(var(--rx3d,0deg)) scale(var(--sc3d,1));
+    transform-origin:50% 34%;
+    will-change:transform;
+  }
+  .sec{
+    transform:perspective(1500px) translate3d(0,0,var(--tz3d,0px)) rotateX(var(--rx3d,0deg)) scale(var(--sc3d,1));
+    transform-origin:50% 50%;
+    will-change:transform;
+  }
+  .tilt{
+    transform:perspective(1100px) rotateX(var(--rx,0deg))
+              rotateY(calc(var(--ry,0deg) + var(--scry,0deg)));
+  }
+  /* the whole page (content + footer) pivots around what you are looking at */
+  .plane{
+    transform:perspective(1400px)
+              rotateX(calc(var(--gRx,0deg) + var(--dragX,0deg)))
+              rotateY(calc(var(--gRy,0deg) + var(--dragY,0deg)))
+              scale(var(--gS,1));
+    transform-origin:50% var(--originY,50vh);
+    will-change:transform;
+  }
+  .plane.dragging *{cursor:grabbing}
+}
