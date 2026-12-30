@@ -1003,3 +1003,22 @@ h2{font-size:clamp(38px,4.6vw,64px);letter-spacing:-.03em}
   .expertise .ticker-unit span::before{content:none!important}
   .expertise .ticker-unit span::after{content:none!important}
 }
+
+/* --- the two app previews are the only things that move: the app screen itself --- */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes app-showcase{
+    0%,10%{transform:translateY(0)}
+    24%,56%{transform:translateY(var(--shift,-34%))}
+    72%,100%{transform:translateY(0)}
+  }
+  .wk-shop .shop-phone .phone-screen img{
+    --shift:-34%;
+    animation:app-showcase 11s cubic-bezier(.45,.05,.25,1) infinite both!important;
+    will-change:transform;
+  }
+  .quran-image .quran-pages{
+    --shift:-50%;
+    animation:app-showcase 13s cubic-bezier(.45,.05,.25,1) -4.5s infinite both!important;
+    will-change:transform;
+  }
+}
