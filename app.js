@@ -32,6 +32,7 @@ if ('serviceWorker' in navigator) {
   var ticker = document.querySelector('.ticker');
   if (!ticker) return;
   var control = ticker.querySelector('.ticker-toggle');
+  if (!control) return; /* v21: the strip is a still band, there is no pause control */
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
   var paused = false;
   function paint() {
